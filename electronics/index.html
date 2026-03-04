@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Electronics - TechGlobal</title>
+    
+    <!-- Link to CSS file -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .page-header h1 span {
+            color: #00d4b3;
+        }
+        
+        .page-header p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #ccc;
+        }
+        
+        .content-section {
+            padding: 60px 0;
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .category-filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            background: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover {
+            border-color: #6c5ce7;
+        }
+        
+        .filter-btn.active {
+            background: #6c5ce7;
+            color: white;
+            border-color: #6c5ce7;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-box input {
+            padding: 8px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            width: 250px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.15);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f8f9fa;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-category {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #f0f0f0;
+            border-radius: 50px;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+        
+        .product-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #6c5ce7;
+            margin-bottom: 15px;
+        }
+        
+        .product-price small {
+            font-size: 14px;
+            font-weight: 400;
+            color: #999;
+        }
+        
+        .buy-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #6c5ce7 0%, #00d4b3 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        
+        .buy-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+        
+        .no-products {
+            text-align: center;
+            padding: 60px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+        
+        .no-products i {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #00d4b3;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .product-card {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">TG</span>
+                <span class="logo-globe">🌍</span>
+                <span class="logo-full">TechGlobal</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../science/index.html">Science</a></li>
+                <li><a href="../psychology/index.html">Psychology</a></li>
+                <li><a href="../technology/index.html">Technology</a></li>
+                <li><a href="../politics/index.html">Politics</a></li>
+                <li><a href="../physics/index.html">Physics</a></li>
+                <li><a href="../nature/index.html">Nature</a></li>
+                <li><a href="index.html" class="active">Electronics</a></li>
+                <li><a href="#">Work</a></li>
+                <li><a href="https://vinnias-3.github.io/techglobal-community/" class="join-btn">Join</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>📱 <span>Quality</span> Electronics</h1>
+            <p>Curated products with descriptions and best prices. Stay ahead with TechGlobal.</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="content-section">
+        <div class="container">
+            <!-- Filters -->
+            <div class="filters">
+                <div class="category-filter" id="categoryFilters">
+                    <button class="filter-btn active" onclick="filterByCategory('all')">All</button>
+                    <!-- Categories will be added by JavaScript -->
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+                </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsContainer">
+                <div class="loading">
+                    <i>⚡</i>
+                    <p>Loading products...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-text">TG</span>
+                    <span class="logo-globe">🌍</span>
+                    <span>TechGlobal</span>
+                </div>
+                <p class="footer-tagline">Learn. Explore. Stay Ahead.</p>
+                <div class="footer-links">
+                    <a href="../index.html">Home</a>
+                    <a href="index.html">Electronics</a>
+                    <a href="https://vinnias-3.github.io/techglobal-community/">Join</a>
+                </div>
+                <div class="social-links">
+                    <a href="https://chat.whatsapp.com/DQRKHyS334u4rGdAVY16eG" target="_blank">📱 WhatsApp</a>
+                    <a href="https://tiktok.com/@techglobal_" target="_blank">🎵 TikTok</a>
+                </div>
+                <p class="copyright">© 2026 TechGlobal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let allProducts = [];
+        let currentCategory = 'all';
+        let currentSearch = '';
+        
+        function loadProducts() {
+            const savedProducts = localStorage.getItem('electronicsProducts');
+            
+            if (!savedProducts) {
+                document.getElementById('productsContainer').innerHTML = `
+                    <div class="no-products">
+                        <i>📱</i>
+                        <h3>No products yet</h3>
+                        <p>Check back soon for quality electronics.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            allProducts = JSON.parse(savedProducts);
+            displayProducts();
+            updateCategoryFilters();
+        }
+        
+        function displayProducts() {
+            const container = document.getElementById('productsContainer');
+            
+            // Filter by category
+            let filtered = allProducts;
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+            
+            // Filter by search
+            if (currentSearch) {
+                const searchLower = currentSearch.toLowerCase();
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(searchLower) || 
+                    (p.description && p.description.toLowerCase().includes(searchLower))
+                );
+            }
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="no-products">
+                        <i>🔍</i>
+                        <h3>No products found</h3>
+                        <p>Try a different category or search term.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            filtered.forEach(product => {
+                html += `
+                    <div class="product-card">
+                        <img src="${product.image || 'https://via.placeholder.com/400x200?text=No+Image'}" alt="${product.name}" class="product-image" onerror="this.src='https://via.placeholder.com/400x200?text=No+Image'">
+                        <div class="product-info">
+                            <span class="product-category">${product.category || 'General'}</span>
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-description">${product.description || 'No description available'}</div>
+                            <div class="product-price">KSh ${product.price} <small>approx</small></div>
+                            <a href="${product.link}" target="_blank" class="buy-btn">Buy Now →</a>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function updateCategoryFilters() {
+            const categories = ['all'];
+            allProducts.forEach(p => {
+                if (p.category && !categories.includes(p.category)) {
+                    categories.push(p.category);
+                }
+            });
+            
+            const filterContainer = document.getElementById('categoryFilters');
+            let html = '';
+            categories.forEach(cat => {
+                const displayName = cat === 'all' ? 'All' : cat;
+                const activeClass = currentCategory === cat ? 'active' : '';
+                html += `<button class="filter-btn ${activeClass}" onclick="filterByCategory('${cat}')">${displayName}</button>`;
+            });
+            
+            filterContainer.innerHTML = html;
+        }
+        
+        function filterByCategory(category) {
+            currentCategory = category;
+            displayProducts();
+            updateCategoryFilters();
+        }
+        
+        function searchProducts() {
+            currentSearch = document.getElementById('searchInput').value;
+            displayProducts();
+        }
+        
+        // Load and auto-refresh
+        loadProducts();
+        setInterval(loadProducts, 30000);
+    </script>
+</body>
+</html>

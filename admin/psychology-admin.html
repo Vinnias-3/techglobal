@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Psychology - TechGlobal Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .admin-header {
+            background: #1a1a2e;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo-text {
+            color: #00d4b3;
+        }
+        
+        .admin-badge {
+            background: #6c5ce7;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 14px;
+        }
+        
+        .back-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #6c5ce7;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+        
+        .back-btn:hover {
+            background: #6c5ce7;
+        }
+        
+        .logout-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #ff4d4d;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #ff4d4d;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+        
+        .sidebar h3 {
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu a {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .sidebar-menu a:hover {
+            background: #6c5ce7;
+            color: white;
+        }
+        
+        .sidebar-menu .active {
+            background: #6c5ce7;
+            color: white;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .page-header h1 {
+            color: #1a1a2e;
+            font-size: 28px;
+        }
+        
+        .page-header h1 span {
+            color: #6c5ce7;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            color: #0f3460;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #6c5ce7;
+        }
+        
+        .topics-list {
+            margin-top: 20px;
+        }
+        
+        .list-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 100px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .topic-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 100px;
+            padding: 15px;
+            background: white;
+            border: 1px solid #f0f0f0;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        
+        .topic-title {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+        
+        .topic-stats {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .topic-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .edit-btn {
+            padding: 5px 15px;
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .edit-btn:hover {
+            background: #5a4ad1;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .form-title {
+            font-size: 20px;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #6c5ce7;
+        }
+        
+        .save-btn {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .save-btn:hover {
+            background: #5a4ad1;
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-text">TG</span>
+                    <span>🌍</span>
+                    <span>TechGlobal Admin</span>
+                    <span class="admin-badge">🧠 Psychology Manager</span>
+                </div>
+                <div>
+                    <a href="dashboard.html" class="back-btn">← Dashboard</a>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="dashboard-grid">
+            <!-- Sidebar Navigation -->
+            <div class="sidebar">
+                <h3>📋 Manage Content</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="science-admin.html">🔬 Science</a></li>
+                    <li><a href="psychology-admin.html" class="active">🧠 Psychology</a></li>
+                    <li><a href="technology-admin.html">💻 Technology</a></li>
+                    <li><a href="politics-admin.html">🌍 Politics</a></li>
+                    <li><a href="physics-admin.html">⚛️ Physics</a></li>
+                    <li><a href="nature-admin.html">🌿 Nature</a></li>
+                    <li><a href="electronics-admin.html">📱 Electronics</a></li>
+                    <li><a href="work-admin.html">💼 Work</a></li>
+                    <li><a href="#" onclick="comingSoon()">📨 View Requests</a></li>
+                </ul>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    ✅ Psychology topics updated successfully!
+                </div>
+                
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>🧠 <span>Psychology</span> Management</h1>
+                </div>
+                
+                <!-- Info Box -->
+                <div class="info-box">
+                    <strong>📌 Fixed Topics:</strong> Psychology has 6 permanent topics. You can update the content (videos, images, books) for each topic.
+                </div>
+                
+                <!-- Topics List -->
+                <div class="topics-list">
+                    <div class="list-header">
+                        <div>Topic</div>
+                        <div>Videos</div>
+                        <div>Images</div>
+                        <div>Books</div>
+                        <div>Actions</div>
+                    </div>
+                    
+                    <div id="topicsContainer">
+                        <!-- Topics will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ===========================================
+        // PSYCHOLOGY DATA (6 Fixed Topics)
+        // ===========================================
+        
+        let psychologyTopics = [];
+        
+        function loadData() {
+            // Default topics (your 6 fixed topics)
+            const defaultTopics = [
+                { id: 1, name: 'Mental Health', videos: 0, images: 0, books: 0, icon: '🧠' },
+                { id: 2, name: 'Cognitive Biases', videos: 0, images: 0, books: 0, icon: '🧠' },
+                { id: 3, name: 'Human Behavior', videos: 0, images: 0, books: 0, icon: '🧠' },
+                { id: 4, name: 'Brain Science', videos: 0, images: 0, books: 0, icon: '🧠' },
+                { id: 5, name: 'Personality Types', videos: 0, images: 0, books: 0, icon: '🧠' },
+                { id: 6, name: 'Relationships', videos: 0, images: 0, books: 0, icon: '🧠' }
+            ];
+            
+            // Load saved data or use defaults
+            const savedTopics = localStorage.getItem('psychologyTopics');
+            if (savedTopics) {
+                psychologyTopics = JSON.parse(savedTopics);
+            } else {
+                psychologyTopics = defaultTopics;
+                saveTopics();
+            }
+            
+            displayTopics();
+        }
+        
+        function saveTopics() {
+            localStorage.setItem('psychologyTopics', JSON.stringify(psychologyTopics));
+        }
+        
+        function displayTopics() {
+            const container = document.getElementById('topicsContainer');
+            
+            let html = '';
+            psychologyTopics.forEach(topic => {
+                html += `
+                    <div class="topic-item">
+                        <div class="topic-title">${topic.icon} ${topic.name}</div>
+                        <div><input type="number" id="videos_${topic.id}" value="${topic.videos}" min="0" style="width: 80px; padding: 5px;"></div>
+                        <div><input type="number" id="images_${topic.id}" value="${topic.images}" min="0" style="width: 80px; padding: 5px;"></div>
+                        <div><input type="number" id="books_${topic.id}" value="${topic.books}" min="0" style="width: 80px; padding: 5px;"></div>
+                        <div><button class="edit-btn" onclick="updateTopic(${topic.id})">Update</button></div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function updateTopic(id) {
+            const videos = document.getElementById(`videos_${id}`).value;
+            const images = document.getElementById(`images_${id}`).value;
+            const books = document.getElementById(`books_${id}`).value;
+            
+            const index = psychologyTopics.findIndex(t => t.id === id);
+            if (index !== -1) {
+                psychologyTopics[index].videos = parseInt(videos) || 0;
+                psychologyTopics[index].images = parseInt(images) || 0;
+                psychologyTopics[index].books = parseInt(books) || 0;
+                
+                saveTopics();
+                
+                // Show success message
+                const successMsg = document.getElementById('successMessage');
+                successMsg.classList.add('show');
+                setTimeout(() => {
+                    successMsg.classList.remove('show');
+                }, 3000);
+            }
+        }
+        
+        function logout() {
+            window.location.href = 'index.html';
+        }
+        
+        function comingSoon() {
+            alert('This management page is coming next!');
+        }
+        
+        // Initialize
+        window.onload = loadData;
+    </script>
+</body>
+</html>

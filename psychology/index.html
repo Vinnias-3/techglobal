@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychology - TechGlobal</title>
+    
+    <!-- Link to CSS file -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .page-header h1 span {
+            color: #00d4b3;
+        }
+        
+        .page-header p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #ccc;
+        }
+        
+        .content-section {
+            padding: 60px 0;
+        }
+        
+        .section-header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+        
+        .section-header h2 {
+            font-size: 28px;
+            color: #1a1a2e;
+        }
+        
+        .topics-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .topic-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.15);
+        }
+        
+        .topic-header {
+            background: linear-gradient(135deg, #6c5ce7 0%, #00d4b3 100%);
+            color: white;
+            padding: 15px 20px;
+        }
+        
+        .topic-header h3 {
+            font-size: 20px;
+            margin: 0;
+        }
+        
+        .topic-body {
+            padding: 20px;
+        }
+        
+        .topic-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .topic-stats span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .topic-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .topic-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            text-align: center;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .videos-btn { background: #ff4d4d; }
+        .images-btn { background: #6c5ce7; }
+        .books-btn { background: #00d4b3; }
+        
+        .topic-btn:hover { opacity: 0.8; }
+        
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #666;
+        }
+        
+        .request-section {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .request-input {
+            display: flex;
+            max-width: 500px;
+            margin: 20px auto 0;
+            gap: 10px;
+        }
+        
+        .request-input input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+        }
+        
+        .request-input button {
+            padding: 12px 25px;
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">TG</span>
+                <span class="logo-globe">🌍</span>
+                <span class="logo-full">TechGlobal</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../science/index.html">Science</a></li>
+                <li><a href="index.html" class="active">Psychology</a></li>
+                <li><a href="#">Technology</a></li>
+                <li><a href="#">Politics</a></li>
+                <li><a href="#">Physics</a></li>
+                <li><a href="#">Nature</a></li>
+                <li><a href="#">Electronics</a></li>
+                <li><a href="#">Work</a></li>
+                <li><a href="https://vinnias-3.github.io/techglobal-community/" class="join-btn">Join</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>🧠 <span>Psychology</span> Insights</h1>
+            <p>Explore the human mind: mental health, cognitive biases, behavior, brain science, and more.</p>
+        </div>
+    </section>
+
+    <!-- Topics Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>📚 Psychology Topics</h2>
+            </div>
+            
+            <div class="topics-container" id="psychologyTopics">
+                <div class="loading">
+                    <i>⚡</i>
+                    <p>Loading psychology topics...</p>
+                </div>
+            </div>
+            
+            <!-- Request Section -->
+            <div class="request-section">
+                <h3>🧠 Want a specific psychology topic?</h3>
+                <p>Request a topic and we'll add it with videos, images, and books.</p>
+                <div class="request-input">
+                    <input type="text" id="topicRequest" placeholder="e.g., Dream Analysis, PTSD, etc.">
+                    <button onclick="requestTopic()">Request Topic</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-text">TG</span>
+                    <span class="logo-globe">🌍</span>
+                    <span>TechGlobal</span>
+                </div>
+                <p class="footer-tagline">Learn. Explore. Stay Ahead.</p>
+                <div class="footer-links">
+                    <a href="../index.html">Home</a>
+                    <a href="index.html">Psychology</a>
+                    <a href="https://vinnias-3.github.io/techglobal-community/">Join</a>
+                </div>
+                <div class="social-links">
+                    <a href="https://chat.whatsapp.com/DQRKHyS334u4rGdAVY16eG" target="_blank">📱 WhatsApp</a>
+                    <a href="https://tiktok.com/@techglobal_" target="_blank">🎵 TikTok</a>
+                </div>
+                <p class="copyright">© 2026 TechGlobal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function loadPsychologyTopics() {
+            const container = document.getElementById('psychologyTopics');
+            const savedTopics = localStorage.getItem('psychologyTopics');
+            
+            if (!savedTopics) {
+                container.innerHTML = '<div class="loading">No topics available</div>';
+                return;
+            }
+            
+            const topics = JSON.parse(savedTopics);
+            
+            let html = '';
+            topics.forEach(topic => {
+                html += `
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <h3>${topic.icon} ${topic.name}</h3>
+                        </div>
+                        <div class="topic-body">
+                            <div class="topic-stats">
+                                <span>🎥 ${topic.videos} videos</span>
+                                <span>🖼️ ${topic.images} images</span>
+                                <span>📚 ${topic.books} books</span>
+                            </div>
+                            <div class="topic-actions">
+                                <button class="topic-btn videos-btn" onclick="comingSoon('videos', '${topic.name}')">🎥 Videos</button>
+                                <button class="topic-btn images-btn" onclick="comingSoon('images', '${topic.name}')">🖼️ Images</button>
+                                <button class="topic-btn books-btn" onclick="comingSoon('books', '${topic.name}')">📚 Books</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function requestTopic() {
+            const topic = document.getElementById('topicRequest').value.trim();
+            if (!topic) {
+                alert('Please enter a topic');
+                return;
+            }
+            
+            let requests = JSON.parse(localStorage.getItem('psychologyRequests') || '[]');
+            requests.push({
+                topic: topic,
+                date: new Date().toLocaleString(),
+                status: 'pending'
+            });
+            
+            localStorage.setItem('psychologyRequests', JSON.stringify(requests));
+            alert(`✅ Request for "${topic}" sent!`);
+            document.getElementById('topicRequest').value = '';
+        }
+        
+        function comingSoon(type, topic) {
+            alert(`📺 ${type} for "${topic}" are being prepared. Check back soon!`);
+        }
+        
+        // Load and auto-refresh
+        loadPsychologyTopics();
+        setInterval(loadPsychologyTopics, 30000);
+        
+        // Enter key support
+        document.getElementById('topicRequest')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') requestTopic();
+        });
+    </script>
+</body>
+</html>

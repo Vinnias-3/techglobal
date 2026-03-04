@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Nature - TechGlobal Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .admin-header {
+            background: #1a1a2e;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo-text {
+            color: #00d4b3;
+        }
+        
+        .admin-badge {
+            background: #6c5ce7;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 14px;
+        }
+        
+        .back-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #6c5ce7;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+        
+        .back-btn:hover {
+            background: #6c5ce7;
+        }
+        
+        .logout-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #ff4d4d;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #ff4d4d;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+        
+        .sidebar h3 {
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu a {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .sidebar-menu a:hover {
+            background: #6c5ce7;
+            color: white;
+        }
+        
+        .sidebar-menu .active {
+            background: #6c5ce7;
+            color: white;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .page-header h1 {
+            color: #1a1a2e;
+            font-size: 28px;
+        }
+        
+        .page-header h1 span {
+            color: #6c5ce7;
+        }
+        
+        .add-btn {
+            background: #00d4b3;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-size: 16px;
+        }
+        
+        .add-btn:hover {
+            transform: translateY(-2px);
+            background: #00c4a3;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            display: none;
+        }
+        
+        .form-container.active {
+            display: block;
+        }
+        
+        .form-title {
+            font-size: 20px;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .close-btn:hover {
+            color: #ff4d4d;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #6c5ce7;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .save-btn {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .save-btn:hover {
+            background: #5a4ad1;
+        }
+        
+        /* Topics List */
+        .topics-list {
+            margin-top: 30px;
+        }
+        
+        .list-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 100px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .topic-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 100px;
+            padding: 15px;
+            background: white;
+            border: 1px solid #f0f0f0;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+            transition: background 0.3s;
+        }
+        
+        .topic-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .topic-title {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+        
+        .topic-stats {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .topic-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .edit-btn, .delete-btn {
+            padding: 5px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .edit-btn {
+            background: #6c5ce7;
+            color: white;
+        }
+        
+        .edit-btn:hover {
+            background: #5a4ad1;
+        }
+        
+        .delete-btn {
+            background: #ff4d4d;
+            color: white;
+        }
+        
+        .delete-btn:hover {
+            background: #ff3333;
+        }
+        
+        /* Requests Section */
+        .requests-section {
+            margin-top: 50px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+        
+        .requests-section h2 {
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+        
+        .request-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #6c5ce7;
+        }
+        
+        .request-info h4 {
+            color: #1a1a2e;
+            margin-bottom: 5px;
+        }
+        
+        .request-info p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .request-date {
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .mark-done-btn {
+            background: #00d4b3;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .mark-done-btn:hover {
+            background: #00c4a3;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            color: #999;
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        .icon-selector {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .icon-option {
+            text-align: center;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 24px;
+        }
+        
+        .icon-option:hover {
+            border-color: #6c5ce7;
+            background: #f0f0f0;
+        }
+        
+        .icon-option.selected {
+            border-color: #6c5ce7;
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-text">TG</span>
+                    <span>🌍</span>
+                    <span>TechGlobal Admin</span>
+                    <span class="admin-badge">🌿 Nature Manager</span>
+                </div>
+                <div>
+                    <a href="dashboard.html" class="back-btn">← Dashboard</a>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="dashboard-grid">
+            <!-- Sidebar Navigation -->
+            <div class="sidebar">
+                <h3>📋 Manage Content</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="science-admin.html">🔬 Science</a></li>
+                    <li><a href="psychology-admin.html">🧠 Psychology</a></li>
+                    <li><a href="technology-admin.html">💻 Technology</a></li>
+                    <li><a href="politics-admin.html">🌍 Politics</a></li>
+                    <li><a href="physics-admin.html">⚛️ Physics</a></li>
+                    <li><a href="nature-admin.html" class="active">🌿 Nature</a></li>
+                    <li><a href="electronics-admin.html">📱 Electronics</a></li>
+                    <li><a href="work-admin.html">💼 Work</a></li>
+                    <li><a href="#" onclick="comingSoon()">📨 View Requests</a></li>
+                </ul>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    ✅ Nature topic saved successfully!
+                </div>
+                
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>🌿 <span>Nature</span> Management</h1>
+                    <button class="add-btn" onclick="showAddForm()">+ Add New Topic</button>
+                </div>
+                
+                <!-- Add/Edit Form -->
+                <div class="form-container" id="topicForm">
+                    <div class="form-title">
+                        <span id="formTitle">Add New Nature Topic</span>
+                        <button class="close-btn" onclick="hideForm()">✕</button>
+                    </div>
+                    
+                    <form id="natureTopicForm">
+                        <input type="hidden" id="topicId" value="">
+                        
+                        <div class="form-group">
+                            <label>Topic Name *</label>
+                            <input type="text" id="topicName" placeholder="e.g., Animals, Plants, Ecosystems" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="topicDescription" placeholder="Brief description of this nature topic"></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>🎥 Videos Count</label>
+                                <input type="number" id="videoCount" value="0" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>🖼️ Images Count</label>
+                                <input type="number" id="imageCount" value="0" min="0">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>📚 Books Count</label>
+                                <input type="number" id="bookCount" value="0" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Topic Icon</label>
+                                <select id="topicIcon">
+                                    <option value="🌿">🌿 Nature</option>
+                                    <option value="🌳">🌳 Trees</option>
+                                    <option value="🦁">🦁 Animals</option>
+                                    <option value="🐘">🐘 Wildlife</option>
+                                    <option value="🌺">🌺 Flowers</option>
+                                    <option value="🌊">🌊 Oceans</option>
+                                    <option value="⛰️">⛰️ Mountains</option>
+                                    <option value="🌵">🌵 Desert</option>
+                                    <option value="❄️">❄️ Arctic</option>
+                                    <option value="🌧️">🌧️ Weather</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="save-btn" onclick="saveTopic()">Save Topic</button>
+                    </form>
+                </div>
+                
+                <!-- Topics List -->
+                <div class="topics-list">
+                    <div class="list-header">
+                        <div>Topic</div>
+                        <div>Videos</div>
+                        <div>Images</div>
+                        <div>Books</div>
+                        <div>Actions</div>
+                    </div>
+                    
+                    <div id="topicsContainer">
+                        <!-- Topics will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- User Requests Section -->
+                <div class="requests-section">
+                    <h2>📨 User Topic Requests</h2>
+                    <div id="requestsContainer">
+                        <!-- Requests will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ===========================================
+        // NATURE TOPICS DATA
+        // ===========================================
+        
+        let natureTopics = [];
+        let topicRequests = [];
+        
+        function loadData() {
+            // Load topics
+            const savedTopics = localStorage.getItem('natureTopics');
+            if (savedTopics) {
+                natureTopics = JSON.parse(savedTopics);
+            } else {
+                // Default topics
+                natureTopics = [
+                    { id: 1, name: 'Animals', description: 'Explore wildlife, habitats, and animal behavior.', videos: 15, images: 32, books: 8, icon: '🦁' },
+                    { id: 2, name: 'Plants & Trees', description: 'Discover flora, forests, and plant biology.', videos: 10, images: 28, books: 6, icon: '🌳' },
+                    { id: 3, name: 'Oceans & Marine Life', description: 'Dive into oceans, coral reefs, and sea creatures.', videos: 18, images: 40, books: 9, icon: '🌊' },
+                    { id: 4, name: 'Ecosystems', description: 'Learn about biomes, food chains, and ecological balance.', videos: 8, images: 24, books: 5, icon: '🌿' },
+                    { id: 5, name: 'Weather & Climate', description: 'Understand weather patterns, climate change, and natural phenomena.', videos: 12, images: 30, books: 7, icon: '🌧️' }
+                ];
+                saveTopics();
+            }
+            
+            // Load requests
+            const savedRequests = localStorage.getItem('natureRequests');
+            if (savedRequests) {
+                topicRequests = JSON.parse(savedRequests);
+            } else {
+                // Default requests
+                topicRequests = [
+                    { topic: 'Rainforest Conservation', date: '2026-03-04 9:30 AM', status: 'pending' },
+                    { topic: 'Endangered Species', date: '2026-03-03 2:15 PM', status: 'pending' }
+                ];
+                saveRequests();
+            }
+            
+            displayTopics();
+            displayRequests();
+        }
+        
+        function saveTopics() {
+            localStorage.setItem('natureTopics', JSON.stringify(natureTopics));
+        }
+        
+        function saveRequests() {
+            localStorage.setItem('natureRequests', JSON.stringify(topicRequests));
+        }
+        
+        function displayTopics() {
+            const container = document.getElementById('topicsContainer');
+            
+            if (natureTopics.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i>🌿</i>
+                        <h3>No topics yet</h3>
+                        <p>Click "Add New Topic" to create your first nature topic.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            natureTopics.forEach(topic => {
+                html += `
+                    <div class="topic-item">
+                        <div class="topic-title">${topic.icon} ${topic.name}</div>
+                        <div class="topic-stats">${topic.videos}</div>
+                        <div class="topic-stats">${topic.images}</div>
+                        <div class="topic-stats">${topic.books}</div>
+                        <div class="topic-actions">
+                            <button class="edit-btn" onclick="editTopic(${topic.id})">Edit</button>
+                            <button class="delete-btn" onclick="deleteTopic(${topic.id})">Delete</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function displayRequests() {
+            const container = document.getElementById('requestsContainer');
+            
+            if (topicRequests.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i>📨</i>
+                        <h3>No requests yet</h3>
+                        <p>When users request topics, they'll appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            topicRequests.forEach((request, index) => {
+                if (request.status === 'pending') {
+                    html += `
+                        <div class="request-card">
+                            <div class="request-info">
+                                <h4>${request.topic}</h4>
+                                <p>Requested on ${request.date}</p>
+                            </div>
+                            <div>
+                                <button class="mark-done-btn" onclick="markRequestDone(${index})">✓ Mark Done</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            
+            if (html === '') {
+                html = `
+                    <div class="empty-state">
+                        <i>✅</i>
+                        <h3>All requests handled</h3>
+                        <p>No pending requests.</p>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        // Form Functions
+        function showAddForm() {
+            document.getElementById('formTitle').textContent = 'Add New Nature Topic';
+            document.getElementById('topicId').value = '';
+            document.getElementById('topicName').value = '';
+            document.getElementById('topicDescription').value = '';
+            document.getElementById('videoCount').value = '0';
+            document.getElementById('imageCount').value = '0';
+            document.getElementById('bookCount').value = '0';
+            document.getElementById('topicIcon').value = '🌿';
+            document.getElementById('topicForm').classList.add('active');
+        }
+        
+        function hideForm() {
+            document.getElementById('topicForm').classList.remove('active');
+        }
+        
+        function editTopic(id) {
+            const topic = natureTopics.find(t => t.id === id);
+            if (topic) {
+                document.getElementById('formTitle').textContent = 'Edit Topic';
+                document.getElementById('topicId').value = topic.id;
+                document.getElementById('topicName').value = topic.name;
+                document.getElementById('topicDescription').value = topic.description || '';
+                document.getElementById('videoCount').value = topic.videos;
+                document.getElementById('imageCount').value = topic.images;
+                document.getElementById('bookCount').value = topic.books;
+                document.getElementById('topicIcon').value = topic.icon;
+                document.getElementById('topicForm').classList.add('active');
+            }
+        }
+        
+        function saveTopic() {
+            const id = document.getElementById('topicId').value;
+            const name = document.getElementById('topicName').value.trim();
+            
+            if (!name) {
+                alert('Please enter a topic name');
+                return;
+            }
+            
+            const topicData = {
+                name: name,
+                description: document.getElementById('topicDescription').value.trim(),
+                videos: parseInt(document.getElementById('videoCount').value) || 0,
+                images: parseInt(document.getElementById('imageCount').value) || 0,
+                books: parseInt(document.getElementById('bookCount').value) || 0,
+                icon: document.getElementById('topicIcon').value
+            };
+            
+            if (id) {
+                // Update existing topic
+                const index = natureTopics.findIndex(t => t.id == id);
+                if (index !== -1) {
+                    natureTopics[index] = { ...natureTopics[index], ...topicData };
+                }
+            } else {
+                // Add new topic
+                const newId = natureTopics.length > 0 ? Math.max(...natureTopics.map(t => t.id)) + 1 : 1;
+                natureTopics.push({ id: newId, ...topicData });
+            }
+            
+            saveTopics();
+            displayTopics();
+            hideForm();
+            
+            showSuccessMessage();
+        }
+        
+        function deleteTopic(id) {
+            if (confirm('Are you sure you want to delete this topic?')) {
+                natureTopics = natureTopics.filter(t => t.id !== id);
+                saveTopics();
+                displayTopics();
+            }
+        }
+        
+        function markRequestDone(index) {
+            if (confirm('Mark this request as handled?')) {
+                topicRequests[index].status = 'done';
+                saveRequests();
+                displayRequests();
+            }
+        }
+        
+        function showSuccessMessage() {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+        }
+        
+        function logout() {
+            window.location.href = 'index.html';
+        }
+        
+        function comingSoon() {
+            alert('This management page is coming next!');
+        }
+        
+        // Initialize
+        window.onload = loadData;
+    </script>
+</body>
+</html>

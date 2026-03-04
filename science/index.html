@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science - TechGlobal</title>
+    
+    <!-- Link to CSS file -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Science page specific styles */
+        .page-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .page-header h1 span {
+            color: #00d4b3;
+        }
+        
+        .page-header p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #ccc;
+        }
+        
+        .content-section {
+            padding: 60px 0;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+        
+        .section-header h2 {
+            font-size: 28px;
+            color: #1a1a2e;
+        }
+        
+        .section-header h2 i {
+            color: #6c5ce7;
+            margin-right: 10px;
+        }
+        
+        /* Topics Grid */
+        .topics-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .topic-card-science {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .topic-card-science:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.15);
+        }
+        
+        .topic-header {
+            background: linear-gradient(135deg, #6c5ce7 0%, #00d4b3 100%);
+            color: white;
+            padding: 15px 20px;
+        }
+        
+        .topic-header h3 {
+            font-size: 20px;
+            margin: 0;
+        }
+        
+        .topic-body {
+            padding: 20px;
+        }
+        
+        .topic-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .topic-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .topic-stats span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .topic-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .topic-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            color: white;
+        }
+        
+        .videos-btn {
+            background: #ff4d4d;
+        }
+        
+        .images-btn {
+            background: #6c5ce7;
+        }
+        
+        .books-btn {
+            background: #00d4b3;
+        }
+        
+        .topic-btn:hover {
+            opacity: 0.8;
+        }
+        
+        .request-section {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .request-section h3 {
+            font-size: 24px;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+        }
+        
+        .request-section p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        .request-input {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+        
+        .request-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        
+        .request-input input:focus {
+            outline: none;
+            border-color: #6c5ce7;
+        }
+        
+        .request-input button {
+            padding: 12px 25px;
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .request-input button:hover {
+            background: #5a4ad1;
+        }
+        
+        .no-topics {
+            text-align: center;
+            padding: 60px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            color: #666;
+        }
+        
+        .no-topics i {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #666;
+        }
+        
+        .loading i {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 15px;
+            animation: spin 2s infinite linear;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">TG</span>
+                <span class="logo-globe">🌍</span>
+                <span class="logo-full">TechGlobal</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Science</a></li>
+                <li><a href="psychology/index.html">Psychology</a></li>
+                <li><a href="technology/index.html">Technology</a></li>
+                <li><a href="politics/index.html">Politics</a></li>
+                <li><a href="physics/index.html">Physics</a></li>
+                <li><a href="nature/index.html">Nature</a></li>
+                <li><a href="electronics/index.html">Electronics</a></li>
+                <li><a href="work/index.html">Work</a></li>
+                <li><a href="https://vinnias-3.github.io/techglobal-community/" class="join-btn">Join</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>🔬 <span>Science</span> Exploration</h1>
+            <p>Discover videos, images, books, and resources. Request topics you want to learn.</p>
+        </div>
+    </section>
+
+    <!-- Science Topics Section -->
+    <section class="content-section">
+        <div class="container">
+            
+            <!-- Section Header -->
+            <div class="section-header">
+                <h2><i>📚</i> Science Topics</h2>
+            </div>
+            
+            <!-- Topics Grid - Loaded from Admin Panel -->
+            <div class="topics-container" id="scienceTopics">
+                <div class="loading">
+                    <i>⚡</i>
+                    <p>Loading science topics...</p>
+                </div>
+            </div>
+            
+            <!-- Request a Topic Section -->
+            <div class="request-section">
+                <h3>🔬 Don't see a science topic?</h3>
+                <p>Request any science topic and we'll add it with videos, images, and books.</p>
+                <div class="request-input">
+                    <input type="text" id="topicRequest" placeholder="e.g., Quantum Mechanics, Marine Biology, etc.">
+                    <button onclick="requestScienceTopic()">Request Topic</button>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-text">TG</span>
+                    <span class="logo-globe">🌍</span>
+                    <span>TechGlobal</span>
+                </div>
+                <p class="footer-tagline">Learn. Explore. Stay Ahead.</p>
+                <div class="footer-links">
+                    <a href="../index.html">Home</a>
+                    <a href="index.html">Science</a>
+                    <a href="https://vinnias-3.github.io/techglobal-community/">Join</a>
+                </div>
+                <div class="social-links">
+                    <a href="https://chat.whatsapp.com/DQRKHyS334u4rGdAVY16eG" target="_blank">📱 WhatsApp</a>
+                    <a href="https://tiktok.com/@techglobal_" target="_blank">🎵 TikTok</a>
+                </div>
+                <p class="copyright">© 2026 TechGlobal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Link to JavaScript file -->
+    <script src="../js/main.js"></script>
+    
+    <!-- Science page specific JavaScript -->
+    <script>
+        // ===========================================
+        // LOAD SCIENCE TOPICS FROM ADMIN PANEL
+        // ===========================================
+        
+        function loadScienceTopics() {
+            const container = document.getElementById('scienceTopics');
+            
+            // Get topics from localStorage (saved by admin panel)
+            const savedTopics = localStorage.getItem('scienceTopics');
+            
+            if (!savedTopics) {
+                // No topics yet
+                container.innerHTML = `
+                    <div class="no-topics">
+                        <i>🔬</i>
+                        <h3>No topics yet</h3>
+                        <p>Check back soon! Science topics are being added.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const topics = JSON.parse(savedTopics);
+            
+            if (topics.length === 0) {
+                container.innerHTML = `
+                    <div class="no-topics">
+                        <i>🔬</i>
+                        <h3>No topics yet</h3>
+                        <p>Check back soon! Science topics are being added.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Build HTML for each topic
+            let html = '';
+            topics.forEach(topic => {
+                html += `
+                    <div class="topic-card-science">
+                        <div class="topic-header">
+                            <h3>${topic.icon} ${topic.name}</h3>
+                        </div>
+                        <div class="topic-body">
+                            <div class="topic-description">${topic.description || 'Explore this fascinating science topic.'}</div>
+                            <div class="topic-stats">
+                                <span>🎥 ${topic.videos} videos</span>
+                                <span>🖼️ ${topic.images} images</span>
+                                <span>📚 ${topic.books} books</span>
+                            </div>
+                            <div class="topic-actions">
+                                <button class="topic-btn videos-btn" onclick="showComingSoon('videos', '${topic.name}')">🎥 Videos</button>
+                                <button class="topic-btn images-btn" onclick="showComingSoon('images', '${topic.name}')">🖼️ Images</button>
+                                <button class="topic-btn books-btn" onclick="showComingSoon('books', '${topic.name}')">📚 Books</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // ===========================================
+        // REQUEST TOPIC FUNCTION
+        // ===========================================
+        
+        function requestScienceTopic() {
+            const topic = document.getElementById('topicRequest').value.trim();
+            
+            if (topic === '') {
+                alert('Please enter a topic name');
+                return;
+            }
+            
+            // Get existing requests or create new array
+            let requests = [];
+            const savedRequests = localStorage.getItem('topicRequests');
+            if (savedRequests) {
+                requests = JSON.parse(savedRequests);
+            }
+            
+            // Add new request
+            const now = new Date();
+            const dateStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString();
+            
+            requests.push({
+                topic: topic,
+                date: dateStr,
+                status: 'pending'
+            });
+            
+            // Save to localStorage (admin panel will read this)
+            localStorage.setItem('topicRequests', JSON.stringify(requests));
+            
+            // Show success message
+            alert(`✅ Thank you! "${topic}" has been requested. The admin will add it soon.`);
+            
+            // Clear the input
+            document.getElementById('topicRequest').value = '';
+        }
+        
+        // ===========================================
+        // COMING SOON FUNCTION (for Videos/Images/Books)
+        // ===========================================
+        
+        function showComingSoon(type, topic) {
+            const typeNames = {
+                'videos': 'Videos',
+                'images': 'Images',
+                'books': 'Books'
+            };
+            
+            alert(`📺 ${typeNames[type]} for "${topic}" are being prepared. Check back soon!`);
+            
+            // In the future, this will take you to the actual videos/images/books page
+        }
+        
+        // ===========================================
+        // AUTO-REFRESH WHEN ADMIN MAKES CHANGES
+        // ===========================================
+        
+        // Load topics immediately
+        loadScienceTopics();
+        
+        // Check for updates every 30 seconds (so if admin adds topics, page updates)
+        setInterval(loadScienceTopics, 30000);
+        
+        // Also listen for storage events (updates from other tabs)
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'scienceTopics') {
+                loadScienceTopics();
+            }
+        });
+        
+        // Allow Enter key in request input
+        document.getElementById('topicRequest').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                requestScienceTopic();
+            }
+        });
+    </script>
+</body>
+</html>

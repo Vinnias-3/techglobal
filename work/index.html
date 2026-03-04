@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Opportunities - TechGlobal</title>
+    
+    <!-- Link to CSS file -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .page-header h1 span {
+            color: #00d4b3;
+        }
+        
+        .page-header p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #ccc;
+        }
+        
+        .content-section {
+            padding: 60px 0;
+        }
+        
+        .safety-notice {
+            background: #e3f2fd;
+            border-left: 4px solid #6c5ce7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .safety-icon {
+            font-size: 40px;
+        }
+        
+        .safety-text h3 {
+            color: #1a1a2e;
+            margin-bottom: 5px;
+        }
+        
+        .safety-text p {
+            color: #666;
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .category-filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            background: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover {
+            border-color: #6c5ce7;
+        }
+        
+        .filter-btn.active {
+            background: #6c5ce7;
+            color: white;
+            border-color: #6c5ce7;
+        }
+        
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .platform-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.15);
+        }
+        
+        .platform-header {
+            background: linear-gradient(135deg, #6c5ce7 0%, #00d4b3 100%);
+            color: white;
+            padding: 20px;
+        }
+        
+        .platform-header h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .platform-category {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50px;
+            font-size: 12px;
+        }
+        
+        .platform-body {
+            padding: 20px;
+        }
+        
+        .platform-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .request-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #6c5ce7 0%, #00d4b3 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-size: 16px;
+        }
+        
+        .request-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .modal-close:hover {
+            color: #ff4d4d;
+        }
+        
+        .modal h2 {
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+        
+        .modal p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #6c5ce7;
+        }
+        
+        .submit-request {
+            width: 100%;
+            padding: 14px;
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .submit-request:hover {
+            background: #5a4ad1;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+        
+        .no-platforms {
+            text-align: center;
+            padding: 60px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+        
+        .no-platforms i {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        .email-note {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">TG</span>
+                <span class="logo-globe">🌍</span>
+                <span class="logo-full">TechGlobal</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../science/index.html">Science</a></li>
+                <li><a href="../psychology/index.html">Psychology</a></li>
+                <li><a href="../technology/index.html">Technology</a></li>
+                <li><a href="../politics/index.html">Politics</a></li>
+                <li><a href="../physics/index.html">Physics</a></li>
+                <li><a href="../nature/index.html">Nature</a></li>
+                <li><a href="../electronics/index.html">Electronics</a></li>
+                <li><a href="index.html" class="active">Work</a></li>
+                <li><a href="https://vinnias-3.github.io/techglobal-community/" class="join-btn">Join</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>💼 <span>Legit</span> Work Opportunities</h1>
+            <p>Verified platforms. No scams. Request links and we'll send them safely.</p>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section class="content-section">
+        <div class="container">
+            
+            <!-- Safety Notice -->
+            <div class="safety-notice">
+                <div class="safety-icon">🛡️</div>
+                <div class="safety-text">
+                    <h3>100% Safe & Verified</h3>
+                    <p>All platforms are manually verified by TechGlobal. When you request a link, we send it directly to your WhatsApp - no scams, no fake sites.</p>
+                </div>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters">
+                <div class="category-filter" id="categoryFilters">
+                    <button class="filter-btn active" onclick="filterByCategory('all')">All</button>
+                    <!-- Categories will be added by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Platforms Grid -->
+            <div class="platforms-grid" id="platformsContainer">
+                <div class="loading">
+                    <i>⚡</i>
+                    <p>Loading work platforms...</p>
+                </div>
+            </div>
+            
+            <!-- Email Note -->
+            <div class="email-note">
+                📧 After requesting, you'll receive the link on your WhatsApp within 24 hours. 
+                All requests are manually reviewed by TechGlobal team.
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Modal -->
+    <div class="modal" id="requestModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 id="modalPlatformName">Request Link</h2>
+            <p>Fill in your details to receive the legit link on WhatsApp.</p>
+            
+            <form id="requestForm">
+                <input type="hidden" id="requestPlatform" value="">
+                
+                <div class="form-group">
+                    <label>Your Full Name</label>
+                    <input type="text" id="requestName" placeholder="e.g., John Doe" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>WhatsApp Number (with country code)</label>
+                    <input type="text" id="requestWhatsapp" placeholder="e.g., +254712345678" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="requestEmail" placeholder="your@email.com" required>
+                </div>
+                
+                <button type="button" class="submit-request" onclick="submitRequest()">Request Link →</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-text">TG</span>
+                    <span class="logo-globe">🌍</span>
+                    <span>TechGlobal</span>
+                </div>
+                <p class="footer-tagline">Learn. Explore. Stay Ahead.</p>
+                <div class="footer-links">
+                    <a href="../index.html">Home</a>
+                    <a href="index.html">Work</a>
+                    <a href="https://vinnias-3.github.io/techglobal-community/">Join</a>
+                </div>
+                <div class="social-links">
+                    <a href="https://chat.whatsapp.com/DQRKHyS334u4rGdAVY16eG" target="_blank">📱 WhatsApp</a>
+                    <a href="https://tiktok.com/@techglobal_" target="_blank">🎵 TikTok</a>
+                </div>
+                <p class="copyright">© 2026 TechGlobal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let allPlatforms = [];
+        let currentCategory = 'all';
+        
+        function loadPlatforms() {
+            const savedPlatforms = localStorage.getItem('workPlatforms');
+            
+            if (!savedPlatforms) {
+                document.getElementById('platformsContainer').innerHTML = `
+                    <div class="no-platforms">
+                        <i>💼</i>
+                        <h3>No platforms yet</h3>
+                        <p>Check back soon for work opportunities.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            allPlatforms = JSON.parse(savedPlatforms);
+            displayPlatforms();
+            updateCategoryFilters();
+        }
+        
+        function displayPlatforms() {
+            const container = document.getElementById('platformsContainer');
+            
+            // Filter by category
+            let filtered = allPlatforms;
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="no-platforms">
+                        <i>🔍</i>
+                        <h3>No platforms found</h3>
+                        <p>Try a different category.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            filtered.forEach(platform => {
+                html += `
+                    <div class="platform-card">
+                        <div class="platform-header">
+                            <h3>${platform.icon || '💼'} ${platform.name}</h3>
+                            <span class="platform-category">${platform.category || 'General'}</span>
+                        </div>
+                        <div class="platform-body">
+                            <div class="platform-description">${platform.description || 'No description available'}</div>
+                            <button class="request-btn" onclick="openRequestModal('${platform.name}')">Request Link →</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function updateCategoryFilters() {
+            const categories = ['all'];
+            allPlatforms.forEach(p => {
+                if (p.category && !categories.includes(p.category)) {
+                    categories.push(p.category);
+                }
+            });
+            
+            const filterContainer = document.getElementById('categoryFilters');
+            let html = '';
+            categories.forEach(cat => {
+                const displayName = cat === 'all' ? 'All' : cat;
+                const activeClass = currentCategory === cat ? 'active' : '';
+                html += `<button class="filter-btn ${activeClass}" onclick="filterByCategory('${cat}')">${displayName}</button>`;
+            });
+            
+            filterContainer.innerHTML = html;
+        }
+        
+        function filterByCategory(category) {
+            currentCategory = category;
+            displayPlatforms();
+            updateCategoryFilters();
+        }
+        
+        // Modal Functions
+        function openRequestModal(platformName) {
+            document.getElementById('modalPlatformName').textContent = `Request Link for ${platformName}`;
+            document.getElementById('requestPlatform').value = platformName;
+            document.getElementById('requestName').value = '';
+            document.getElementById('requestWhatsapp').value = '';
+            document.getElementById('requestEmail').value = '';
+            document.getElementById('requestModal').classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('requestModal').classList.remove('active');
+        }
+        
+        function submitRequest() {
+            const platform = document.getElementById('requestPlatform').value;
+            const name = document.getElementById('requestName').value.trim();
+            const whatsapp = document.getElementById('requestWhatsapp').value.trim();
+            const email = document.getElementById('requestEmail').value.trim();
+            
+            if (!name || !whatsapp || !email) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            // Create request object
+            const request = {
+                platform: platform,
+                name: name,
+                whatsapp: whatsapp,
+                email: email,
+                date: new Date().toLocaleString(),
+                status: 'pending'
+            };
+            
+            // Save to localStorage
+            let requests = JSON.parse(localStorage.getItem('workRequests') || '[]');
+            requests.push(request);
+            localStorage.setItem('workRequests', JSON.stringify(requests));
+            
+            // Show success message
+            alert(`✅ Thank you! We'll send the legit link for ${platform} to your WhatsApp within 24 hours.`);
+            
+            // Close modal
+            closeModal();
+        }
+        
+        // Close modal if clicked outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('requestModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+        
+        // Load and auto-refresh
+        loadPlatforms();
+        setInterval(loadPlatforms, 30000);
+    </script>
+</body>
+</html>

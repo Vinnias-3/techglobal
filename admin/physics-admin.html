@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Physics - TechGlobal Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .admin-header {
+            background: #1a1a2e;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo-text {
+            color: #00d4b3;
+        }
+        
+        .admin-badge {
+            background: #6c5ce7;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 14px;
+        }
+        
+        .back-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #6c5ce7;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+        
+        .back-btn:hover {
+            background: #6c5ce7;
+        }
+        
+        .logout-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #ff4d4d;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #ff4d4d;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+        
+        .sidebar h3 {
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu a {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .sidebar-menu a:hover {
+            background: #6c5ce7;
+            color: white;
+        }
+        
+        .sidebar-menu .active {
+            background: #6c5ce7;
+            color: white;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .page-header h1 {
+            color: #1a1a2e;
+            font-size: 28px;
+        }
+        
+        .page-header h1 span {
+            color: #6c5ce7;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            color: #0f3460;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #6c5ce7;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #6c5ce7;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .save-btn {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .save-btn:hover {
+            background: #5a4ad1;
+        }
+        
+        /* Content Display */
+        .content-preview {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .preview-title {
+            font-size: 24px;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+        
+        .preview-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+        
+        .videos-section, .links-section, .books-section {
+            margin-top: 30px;
+        }
+        
+        .video-item, .link-item, .book-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .video-info, .link-info, .book-info {
+            flex: 1;
+        }
+        
+        .video-info a, .link-info a, .book-info a {
+            color: #6c5ce7;
+            text-decoration: none;
+        }
+        
+        .delete-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .add-btn {
+            background: #00d4b3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .book-type {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .free-book {
+            background: #00d4b3;
+            color: white;
+        }
+        
+        .physical-book {
+            background: #6c5ce7;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-text">TG</span>
+                    <span>🌍</span>
+                    <span>TechGlobal Admin</span>
+                    <span class="admin-badge">⚛️ Physics Manager</span>
+                </div>
+                <div>
+                    <a href="dashboard.html" class="back-btn">← Dashboard</a>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="dashboard-grid">
+            <!-- Sidebar Navigation -->
+            <div class="sidebar">
+                <h3>📋 Manage Content</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="science-admin.html">🔬 Science</a></li>
+                    <li><a href="psychology-admin.html">🧠 Psychology</a></li>
+                    <li><a href="technology-admin.html">💻 Technology</a></li>
+                    <li><a href="politics-admin.html">🌍 Politics</a></li>
+                    <li><a href="physics-admin.html" class="active">⚛️ Physics</a></li>
+                    <li><a href="nature-admin.html">🌿 Nature</a></li>
+                    <li><a href="electronics-admin.html">📱 Electronics</a></li>
+                    <li><a href="work-admin.html">💼 Work</a></li>
+                    <li><a href="#" onclick="comingSoon()">📨 View Requests</a></li>
+                </ul>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    ✅ Physics content updated successfully!
+                </div>
+                
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>⚛️ <span>Physics</span> Management</h1>
+                </div>
+                
+                <!-- Info Box -->
+                <div class="info-box">
+                    <strong>📌 General Content:</strong> This is a single page for all physics content. Add explanations, videos, images, and books.
+                </div>
+                
+                <!-- Main Content Form -->
+                <div class="form-container">
+                    <h3 style="margin-bottom: 20px;">📝 Physics Content</h3>
+                    
+                    <div class="form-group">
+                        <label>Main Content / Explanations</label>
+                        <textarea id="mainContent" placeholder="Write physics explanations, concepts, theories..."></textarea>
+                    </div>
+                    
+                    <button class="save-btn" onclick="saveMainContent()">Save Main Content</button>
+                </div>
+                
+                <!-- Videos Section -->
+                <div class="form-container">
+                    <h3 style="margin-bottom: 20px;">🎥 Physics Videos</h3>
+                    
+                    <div id="videosList">
+                        <!-- Videos will be loaded here -->
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <input type="text" id="newVideoTitle" placeholder="Video title" style="flex: 2;">
+                        <input type="text" id="newVideoUrl" placeholder="YouTube URL" style="flex: 2;">
+                        <button class="add-btn" onclick="addVideo()">Add Video</button>
+                    </div>
+                </div>
+                
+                <!-- Images Section -->
+                <div class="form-container">
+                    <h3 style="margin-bottom: 20px;">🖼️ Physics Images</h3>
+                    
+                    <div id="imagesList">
+                        <!-- Images will be loaded here -->
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <input type="text" id="newImageTitle" placeholder="Image title" style="flex: 2;">
+                        <input type="text" id="newImageUrl" placeholder="Image URL" style="flex: 2;">
+                        <button class="add-btn" onclick="addImage()">Add Image</button>
+                    </div>
+                    <small style="color: #666; display: block; margin-top: 5px;">Use image URLs from Unsplash, Imgur, or your own uploads</small>
+                </div>
+                
+                <!-- Books Section -->
+                <div class="form-container">
+                    <h3 style="margin-bottom: 20px;">📚 Physics Books</h3>
+                    
+                    <div id="booksList">
+                        <!-- Books will be loaded here -->
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 2fr 2fr 1fr 1fr; gap: 10px; margin-top: 20px;">
+                        <input type="text" id="newBookTitle" placeholder="Book title">
+                        <input type="text" id="newBookUrl" placeholder="URL (Amazon or PDF link)">
+                        <select id="newBookType">
+                            <option value="free">Free PDF</option>
+                            <option value="physical">Physical Book</option>
+                        </select>
+                        <button class="add-btn" onclick="addBook()">Add Book</button>
+                    </div>
+                </div>
+                
+                <!-- Preview Section -->
+                <div class="content-preview">
+                    <h3 class="preview-title">👁️ Preview</h3>
+                    <div id="previewContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ===========================================
+        // PHYSICS DATA
+        // ===========================================
+        
+        let physicsData = {
+            mainContent: '',
+            videos: [],
+            images: [],
+            books: []
+        };
+        
+        function loadData() {
+            const savedData = localStorage.getItem('physicsData');
+            
+            if (savedData) {
+                physicsData = JSON.parse(savedData);
+            } else {
+                // Default content
+                physicsData = {
+                    mainContent: 'Welcome to Physics. Explore the fundamental laws of the universe, from quantum mechanics to relativity.\n\nKey topics:\n• Classical Mechanics\n• Quantum Physics\n• Thermodynamics\n• Electromagnetism\n• Relativity',
+                    videos: [
+                        { title: 'Quantum Mechanics Explained', url: 'https://youtube.com/watch?v=example1' },
+                        { title: 'Einstein\'s Theory of Relativity', url: 'https://youtube.com/watch?v=example2' }
+                    ],
+                    images: [
+                        { title: 'Double Slit Experiment', url: 'https://example.com/double-slit.jpg' },
+                        { title: 'Standard Model of Physics', url: 'https://example.com/standard-model.jpg' }
+                    ],
+                    books: [
+                        { title: 'A Brief History of Time', url: 'https://amazon.com/example', type: 'physical' },
+                        { title: 'Quantum Physics for Beginners', url: 'https://example.com/quantum.pdf', type: 'free' }
+                    ]
+                };
+                saveData();
+            }
+            
+            displayData();
+        }
+        
+        function saveData() {
+            localStorage.setItem('physicsData', JSON.stringify(physicsData));
+            displayData();
+            showSuccessMessage();
+        }
+        
+        function displayData() {
+            // Display main content
+            document.getElementById('mainContent').value = physicsData.mainContent || '';
+            
+            // Display videos
+            const videosList = document.getElementById('videosList');
+            if (physicsData.videos && physicsData.videos.length > 0) {
+                let videosHtml = '';
+                physicsData.videos.forEach((video, index) => {
+                    videosHtml += `
+                        <div class="video-item">
+                            <div class="video-info">
+                                <strong>${video.title}</strong><br>
+                                <a href="${video.url}" target="_blank">${video.url}</a>
+                            </div>
+                            <button class="delete-btn" onclick="deleteVideo(${index})">Delete</button>
+                        </div>
+                    `;
+                });
+                videosList.innerHTML = videosHtml;
+            } else {
+                videosList.innerHTML = '<div class="empty-state">No videos added yet</div>';
+            }
+            
+            // Display images
+            const imagesList = document.getElementById('imagesList');
+            if (physicsData.images && physicsData.images.length > 0) {
+                let imagesHtml = '';
+                physicsData.images.forEach((image, index) => {
+                    imagesHtml += `
+                        <div class="video-item">
+                            <div class="video-info">
+                                <strong>${image.title}</strong><br>
+                                <a href="${image.url}" target="_blank">${image.url}</a>
+                            </div>
+                            <button class="delete-btn" onclick="deleteImage(${index})">Delete</button>
+                        </div>
+                    `;
+                });
+                imagesList.innerHTML = imagesHtml;
+            } else {
+                imagesList.innerHTML = '<div class="empty-state">No images added yet</div>';
+            }
+            
+            // Display books
+            const booksList = document.getElementById('booksList');
+            if (physicsData.books && physicsData.books.length > 0) {
+                let booksHtml = '';
+                physicsData.books.forEach((book, index) => {
+                    const typeClass = book.type === 'free' ? 'free-book' : 'physical-book';
+                    const typeText = book.type === 'free' ? '📥 Free PDF' : '📚 Physical Book';
+                    
+                    booksHtml += `
+                        <div class="book-item">
+                            <div class="book-info">
+                                <strong>${book.title}</strong>
+                                <span class="book-type ${typeClass}">${typeText}</span><br>
+                                <a href="${book.url}" target="_blank">${book.url}</a>
+                            </div>
+                            <button class="delete-btn" onclick="deleteBook(${index})">Delete</button>
+                        </div>
+                    `;
+                });
+                booksList.innerHTML = booksHtml;
+            } else {
+                booksList.innerHTML = '<div class="empty-state">No books added yet</div>';
+            }
+            
+            // Update preview
+            updatePreview();
+        }
+        
+        function updatePreview() {
+            const preview = document.getElementById('previewContent');
+            
+            let videosHtml = '';
+            if (physicsData.videos && physicsData.videos.length > 0) {
+                videosHtml = '<h4>🎥 Recommended Videos:</h4><ul>';
+                physicsData.videos.forEach(video => {
+                    videosHtml += `<li><a href="${video.url}" target="_blank">${video.title}</a></li>`;
+                });
+                videosHtml += '</ul>';
+            }
+            
+            let imagesHtml = '';
+            if (physicsData.images && physicsData.images.length > 0) {
+                imagesHtml = '<h4>🖼️ Images & Diagrams:</h4><ul>';
+                physicsData.images.forEach(image => {
+                    imagesHtml += `<li><a href="${image.url}" target="_blank">${image.title}</a></li>`;
+                });
+                imagesHtml += '</ul>';
+            }
+            
+            let booksHtml = '';
+            if (physicsData.books && physicsData.books.length > 0) {
+                booksHtml = '<h4>📚 Books:</h4><ul>';
+                physicsData.books.forEach(book => {
+                    const typeIcon = book.type === 'free' ? '📥' : '📚';
+                    booksHtml += `<li>${typeIcon} <a href="${book.url}" target="_blank">${book.title}</a> (${book.type === 'free' ? 'Free PDF' : 'Physical Book'})</li>`;
+                });
+                booksHtml += '</ul>';
+            }
+            
+            preview.innerHTML = `
+                <div style="background: white; padding: 20px; border-radius: 10px;">
+                    <h4>📝 Physics Content:</h4>
+                    <div style="white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px;">${physicsData.mainContent || 'No content yet'}</div>
+                    ${videosHtml}
+                    ${imagesHtml}
+                    ${booksHtml}
+                </div>
+            `;
+        }
+        
+        function saveMainContent() {
+            physicsData.mainContent = document.getElementById('mainContent').value;
+            saveData();
+        }
+        
+        function addVideo() {
+            const title = document.getElementById('newVideoTitle').value.trim();
+            const url = document.getElementById('newVideoUrl').value.trim();
+            
+            if (!title || !url) {
+                alert('Please enter both title and URL');
+                return;
+            }
+            
+            if (!physicsData.videos) physicsData.videos = [];
+            physicsData.videos.push({ title, url });
+            saveData();
+            
+            // Clear inputs
+            document.getElementById('newVideoTitle').value = '';
+            document.getElementById('newVideoUrl').value = '';
+        }
+        
+        function deleteVideo(index) {
+            if (confirm('Delete this video?')) {
+                physicsData.videos.splice(index, 1);
+                saveData();
+            }
+        }
+        
+        function addImage() {
+            const title = document.getElementById('newImageTitle').value.trim();
+            const url = document.getElementById('newImageUrl').value.trim();
+            
+            if (!title || !url) {
+                alert('Please enter both title and URL');
+                return;
+            }
+            
+            if (!physicsData.images) physicsData.images = [];
+            physicsData.images.push({ title, url });
+            saveData();
+            
+            // Clear inputs
+            document.getElementById('newImageTitle').value = '';
+            document.getElementById('newImageUrl').value = '';
+        }
+        
+        function deleteImage(index) {
+            if (confirm('Delete this image?')) {
+                physicsData.images.splice(index, 1);
+                saveData();
+            }
+        }
+        
+        function addBook() {
+            const title = document.getElementById('newBookTitle').value.trim();
+            const url = document.getElementById('newBookUrl').value.trim();
+            const type = document.getElementById('newBookType').value;
+            
+            if (!title || !url) {
+                alert('Please enter both title and URL');
+                return;
+            }
+            
+            if (!physicsData.books) physicsData.books = [];
+            physicsData.books.push({ title, url, type });
+            saveData();
+            
+            // Clear inputs
+            document.getElementById('newBookTitle').value = '';
+            document.getElementById('newBookUrl').value = '';
+        }
+        
+        function deleteBook(index) {
+            if (confirm('Delete this book?')) {
+                physicsData.books.splice(index, 1);
+                saveData();
+            }
+        }
+        
+        function showSuccessMessage() {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+        }
+        
+        function logout() {
+            window.location.href = 'index.html';
+        }
+        
+        function comingSoon() {
+            alert('This management page is coming next!');
+        }
+        
+        // Initialize
+        window.onload = loadData;
+    </script>
+</body>
+</html>

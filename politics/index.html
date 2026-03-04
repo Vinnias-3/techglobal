@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Political Insights - TechGlobal</title>
+    
+    <!-- Link to CSS file -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .page-header h1 span {
+            color: #00d4b3;
+        }
+        
+        .page-header p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #ccc;
+        }
+        
+        .content-section {
+            padding: 60px 0;
+        }
+        
+        .insights-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .main-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .videos-section, .links-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .videos-section h2, .links-section h2 {
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .video-item, .link-item {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.3s;
+        }
+        
+        .video-item:hover, .link-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .video-item:last-child, .link-item:last-child {
+            border-bottom: none;
+        }
+        
+        .video-item a, .link-item a {
+            color: #6c5ce7;
+            text-decoration: none;
+            font-weight: 500;
+            display: block;
+        }
+        
+        .video-item a:hover, .link-item a:hover {
+            color: #00d4b3;
+        }
+        
+        .video-item small, .link-item small {
+            color: #999;
+            font-size: 12px;
+            display: block;
+            margin-top: 5px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #666;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .request-section {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .request-input {
+            display: flex;
+            max-width: 500px;
+            margin: 20px auto 0;
+            gap: 10px;
+        }
+        
+        .request-input input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+        }
+        
+        .request-input button {
+            padding: 12px 25px;
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .request-input button:hover {
+            background: #5a4ad1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">TG</span>
+                <span class="logo-globe">🌍</span>
+                <span class="logo-full">TechGlobal</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../science/index.html">Science</a></li>
+                <li><a href="../psychology/index.html">Psychology</a></li>
+                <li><a href="../technology/index.html">Technology</a></li>
+                <li><a href="index.html" class="active">Politics</a></li>
+                <li><a href="#">Physics</a></li>
+                <li><a href="#">Nature</a></li>
+                <li><a href="#">Electronics</a></li>
+                <li><a href="#">Work</a></li>
+                <li><a href="https://vinnias-3.github.io/techglobal-community/" class="join-btn">Join</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>🌍 <span>Political</span> Insights</h1>
+            <p>Analysis, hidden histories, and perspectives on global politics.</p>
+        </div>
+    </section>
+
+    <!-- Insights Content -->
+    <section class="content-section">
+        <div class="container">
+            <div class="insights-container" id="insightsContainer">
+                <div class="loading">
+                    <i>⚡</i>
+                    <p>Loading political insights...</p>
+                </div>
+            </div>
+            
+            <!-- Request Section -->
+            <div class="request-section">
+                <h3>🌍 Want a specific political topic?</h3>
+                <p>Request a topic and we'll add it.</p>
+                <div class="request-input">
+                    <input type="text" id="politicsRequest" placeholder="e.g., Geopolitics of Africa, Cold War history, etc.">
+                    <button onclick="requestTopic()">Request Topic</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-text">TG</span>
+                    <span class="logo-globe">🌍</span>
+                    <span>TechGlobal</span>
+                </div>
+                <p class="footer-tagline">Learn. Explore. Stay Ahead.</p>
+                <div class="footer-links">
+                    <a href="../index.html">Home</a>
+                    <a href="index.html">Politics</a>
+                    <a href="https://vinnias-3.github.io/techglobal-community/">Join</a>
+                </div>
+                <div class="social-links">
+                    <a href="https://chat.whatsapp.com/DQRKHyS334u4rGdAVY16eG" target="_blank">📱 WhatsApp</a>
+                    <a href="https://tiktok.com/@techglobal_" target="_blank">🎵 TikTok</a>
+                </div>
+                <p class="copyright">© 2026 TechGlobal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function loadPoliticsContent() {
+            const container = document.getElementById('insightsContainer');
+            const savedData = localStorage.getItem('politicsData');
+            
+            if (!savedData) {
+                container.innerHTML = '<div class="loading">No political insights yet</div>';
+                return;
+            }
+            
+            const data = JSON.parse(savedData);
+            
+            let html = '';
+            
+            // Main content
+            if (data.mainContent) {
+                html += `<div class="main-content">${data.mainContent.replace(/\n/g, '<br>')}</div>`;
+            }
+            
+            // Videos section
+            if (data.videos && data.videos.length > 0) {
+                html += '<div class="videos-section"><h2>🎥 Recommended Videos</h2>';
+                data.videos.forEach(video => {
+                    html += `
+                        <div class="video-item">
+                            <a href="${video.url}" target="_blank">${video.title}</a>
+                            <small>${video.url}</small>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+            
+            // Links section
+            if (data.links && data.links.length > 0) {
+                html += '<div class="links-section"><h2>🔗 External Resources</h2>';
+                data.links.forEach(link => {
+                    html += `
+                        <div class="link-item">
+                            <a href="${link.url}" target="_blank">${link.title}</a>
+                            <small>${link.url}</small>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+            
+            // If nothing at all
+            if (!data.mainContent && (!data.videos || data.videos.length === 0) && (!data.links || data.links.length === 0)) {
+                html = '<div class="empty-state">No content yet. Check back soon!</div>';
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        function requestTopic() {
+            const topic = document.getElementById('politicsRequest').value.trim();
+            if (!topic) {
+                alert('Please enter a topic');
+                return;
+            }
+            
+            let requests = JSON.parse(localStorage.getItem('politicsRequests') || '[]');
+            requests.push({
+                topic: topic,
+                date: new Date().toLocaleString(),
+                status: 'pending'
+            });
+            
+            localStorage.setItem('politicsRequests', JSON.stringify(requests));
+            alert(`✅ Request for "${topic}" sent!`);
+            document.getElementById('politicsRequest').value = '';
+        }
+        
+        // Load and auto-refresh
+        loadPoliticsContent();
+        setInterval(loadPoliticsContent, 30000);
+        
+        // Enter key support
+        document.getElementById('politicsRequest')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') requestTopic();
+        });
+    </script>
+</body>
+</html>
